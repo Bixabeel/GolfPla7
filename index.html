@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>GolfPlay - Tres Volcanes</title>
+  <meta name="description" content="Plataforma digital gamificada para Tres Volcanes Golf & Country Club">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/assets/icons/icon-192x192.png">
+  <meta name="theme-color" content="#1a472a">
+  
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="header-content">
+        <h1 class="logo">⛳ GolfPlay</h1>
+        <div class="user-info">
+          <span class="points-badge"><i class="fas fa-coins"></i> <span id="user-points">250</span></span>
+          <div class="avatar" id="user-avatar"></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <!-- Sección Dashboard -->
+      <section id="dashboard" class="section active">
+        <div class="user-panel">
+          <h2>¡Bienvenido, Jugador!</h2>
+          <p>Nivel <span id="user-level">1</span> · ID: GP-001</p>
+          
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-label">Hoyos Jugados</div>
+              <div class="stat-value">18</div>
+              <div class="stat-sub">Esta semana</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Ranking</div>
+              <div class="stat-value">#5</div>
+              <div class="stat-sub">Esta semana</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Mejor Score</div>
+              <div class="stat-value">72</div>
+              <div class="stat-sub">Hoy</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Vista 360 del Campo -->
+        <div class="camera-section">
+          <h2><i class="fas fa-camera"></i> Vista del Campo</h2>
+          <div class="camera-view" id="camera-view">
+            <div class="camera-hint">Arrastra para mirar alrededor</div>
+            <div class="camera-controls">
+              <button class="btn btn-secondary" id="reset-camera">
+                <i class="fas fa-sync"></i> Recentrar
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Acciones Rápidas -->
+        <div class="quick-actions">
+          <h2>Acciones Rápidas</h2>
+          <div class="actions-grid">
+            <button class="action-card" id="start-round">
+              <i class="fas fa-play"></i>
+              <h3>Nueva Ronda</h3>
+              <p>Iniciar juego</p>
+            </button>
+            <button class="action-card" id="view-rewards">
+              <i class="fas fa-gift"></i>
+              <h3>Recompensas</h3>
+              <p>Canjear premios</p>
+            </button>
+            <button class="action-card" id="view-scorecard">
+              <i class="fas fa-list"></i>
+              <h3>Scorecard</h3>
+              <p>Ver resultados</p>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sección Ronda -->
+      <section id="round" class="section">
+        <div class="round-header">
+          <h2><i class="fas fa-golf-ball"></i> Ronda Actual</h2>
+          <button class="btn btn-primary" id="finish-round">
+            <i class="fas fa-check"></i> Finalizar Ronda
+          </button>
+        </div>
+        
+        <div class="hole-selector">
+          <h3>Hoyo Actual: <span id="current-hole">1</span></h3>
+          <div class="holes-grid" id="holes-grid">
+            <!-- Se generará dinámicamente -->
+          </div>
+        </div>
+        
+        <div class="yardage-section">
+          <h3>Distancia al Green</h3>
+          <div class="yardage-display">
+            <div class="yardage-item">
+              <span class="yardage-label">Front</span>
+              <span class="yardage-value" id="front-yards">150</span>
+              <span class="yardage-unit">yd</span>
+            </div>
+            <div class="yardage-item">
+              <span class="yardage-label">Center</span>
+              <span class="yardage-value" id="center-yards">165</span>
+              <span class="yardage-unit">yd</span>
+            </div>
+            <div class="yardage-item">
+              <span class="yardage-label">Back</span>
+              <span class="yardage-value" id="back-yards">180</span>
+              <span class="yardage-unit">yd</span>
+            </div>
+          </div>
+          
+          <div class="demo-mode">
+            <p><i class="fas fa-info-circle"></i> Modo demo: Usa el slider para simular posición</p>
+            <div class="slider-container">
+              <input type="range" id="position-slider" min="0" max="100" value="50">
+              <div class="slider-labels">
+                <span>Inicio</span>
+                <span>Medio</span>
+                <span>Green</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sección Recompensas -->
+      <section id="rewards" class="section">
+        <div class="rewards-header">
+          <h2><i class="fas fa-gift"></i> Mis Recompensas</h2>
+          <p>Tus puntos: <span class="points-highlight" id="reward-points">250</span></p>
+        </div>
+        
+        <div class="rewards-grid" id="rewards-grid">
+          <!-- Se generará dinámicamente -->
+        </div>
+      </section>
+
+      <!-- Sección Scorecard -->
+      <section id="scorecard" class="section">
+        <div class="scorecard-header">
+          <h2><i class="fas fa-list"></i> Scorecard</h2>
+          <p>Ronda del <span id="round-date">Hoy</span></p>
+        </div>
+        
+        <div class="scorecard-table" id="scorecard-table">
+          <table>
+            <thead>
+              <tr>
+                <th>Hoyo</th>
+                <th>1</th>
+                <th>2</th>
+                <th>3</th>
+                <th>4</th>
+                <th>5</th>
+                <th>6</th>
+                <th>7</th>
+                <th>8</th>
+                <th>9</th>
+                <th>Total</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Jugador</td>
+                <td>-</td>
+                <td>-</td>
+                <td>-</td>
+                <td>-</td>
+                <td>-</td>
+                <td>-</td>
+                <td>-</td>
+                <td>-</td>
+                <td>-</td>
+                <td class="total">0</td>
+              </tr>
+              <tr>
+                <td>Par</td>
+                <td>4</td>
+                <td>3</td>
+                <td>5</td>
+                <td>4</td>
+                <td>4</td>
+                <td>3</td>
+                <td>4</td>
+                <td>5</td>
+                <td>4</td>
+                <td class="total">36</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+      <button class="nav-btn active" data-section="dashboard">
+        <i class="fas fa-home"></i>
+        <span>Inicio</span>
+      </button>
+      <button class="nav-btn" data-section="round">
+        <i class="fas fa-golf-ball"></i>
+        <span>Ronda</span>
+      </button>
+      <button class="nav-btn" data-section="rewards">
+        <i class="fas fa-gift"></i>
+        <span>Recompensas</span>
+      </button>
+      <button class="nav-btn" data-section="scorecard">
+        <i class="fas fa-list"></i>
+        <span>Scorecard</span>
+      </button>
+    </nav>
+
+    <!-- Weather Widget -->
+    <div class="weather-widget" id="weather-widget">
+      <div class="weather-header">
+        <h3><i class="fas fa-cloud-sun"></i> Clima</h3>
+        <button class="weather-toggle" id="weather-toggle">
+          <i class="fas fa-minus"></i>
+        </button>
+      </div>
+      <div class="weather-body" id="weather-body">
+        <div class="weather-grid">
+          <div class="weather-item">
+            <span class="weather-icon"><i class="fas fa-temperature-half"></i></span>
+            <span class="weather-value" id="temp-value">28°C</span>
+            <span class="weather-label">Temp</span>
+          </div>
+          <div class="weather-item">
+            <span class="weather-icon"><i class="fas fa-wind"></i></span>
+            <span class="weather-value" id="wind-value">12 km/h</span>
+            <span class="weather-label">Viento</span>
+          </div>
+          <div class="weather-item">
+            <span class="weather-icon"><i class="fas fa-tint"></i></span>
+            <span class="weather-value" id="humidity-value">68%</span>
+            <span class="weather-label">Humedad</span>
+          </div>
+        </div>
+        <button class="btn btn-secondary weather-refresh" id="weather-refresh">
+          <i class="fas fa-sync"></i> Actualizar
+        </button>
+      </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Modal Container -->
+    <div class="modal-overlay" id="modal-overlay">
+      <div class="modal-content" id="modal-content">
+        <!-- Content will be injected by JS -->
+      </div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
